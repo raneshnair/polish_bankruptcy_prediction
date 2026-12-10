@@ -15,10 +15,10 @@ Early identification of companies at risk of bankruptcy helps banks, investors, 
 
 ## Methodology
 
-1. **Preprocessing:** dropped 3 features with high missingness and little relation to the target; median imputation for remaining missing values; 85/15 train/test split; `StandardScaler` for feature scaling.
-2. **Class imbalance:** applied SMOTE to the training set only, balancing it to ~35k samples per class.
+1. **Preprocessing:** Dropped 3 features with high missingness and little relation to the target; median imputation for remaining missing values; 85/15 train/test split; `StandardScaler` for feature scaling.
+2. **Class imbalance:** Applied SMOTE to the training set only, balancing it to ~35k samples per class.
 3. **Modeling:** Logistic Regression and Random Forest (this notebook); XGBoost and CatBoost (done by a project partner).
-4. **Evaluation:** given the severe class imbalance, accuracy alone is misleading — results are reported with precision/recall/F1 for the bankrupt class specifically, plus AUC.
+4. **Evaluation:** Given the severe class imbalance, accuracy alone is misleading, results are reported with precision/recall/F1 for the bankrupt class specifically, plus AUC.
 5. **Explainability:** SHAP analysis on the final chosen model (XGBoost) to identify which financial ratios actually drive predictions.
 
 ## Results
@@ -36,7 +36,7 @@ XGBoost was selected as the final model (highest AUC, strong precision) and used
 
 *Logistic Regression and Random Forest are my own work; XGBoost, CatBoost, and the SHAP analysis were done collaboratively with my project partner.*
 
-**SHAP findings:** The top drivers of the XGBoost model's predictions were efficiency/liquidity ratios — `sales/receivables`, `(receivables × 365)/sales` (days sales outstanding), the quick ratio `(current assets - inventory)/short-term liabilities`, and inventory turnover ratios. Notably, `retained earnings/total assets` — one of the five components of the classic 1968 Altman Z-score — also ranked highly, suggesting the model independently rediscovered a signal that's been used in credit risk scoring for over 50 years.
+**SHAP findings:** The top drivers of the XGBoost model's predictions were efficiency/liquidity ratios, `sales/receivables`, `(receivables × 365)/sales` (days sales outstanding), the quick ratio `(current assets - inventory)/short-term liabilities`, and inventory turnover ratios. Notably, `retained earnings/total assets` - one of the five components of the classic 1968 Altman Z-score also ranked highly, suggesting the model independently rediscovered a signal that's been used in credit risk scoring for over 50 years.
 
 ## Repo structure
 
@@ -55,6 +55,6 @@ Download the dataset per `data/README.md`, then open `notebooks/polish_bankruptc
 
 ## Limitations
 
-- The dataset only covers Polish companies from 2000-2013 — findings may not generalize to other markets or time periods.
+- The dataset only covers Polish companies from 2000-2013. Findings may not generalize to other markets or time periods.
 - SMOTE addresses class imbalance in training but the bankrupt class still has materially lower precision across all models, meaning false positives remain common.
 - This is a coursework project for learning/portfolio purposes, not a production credit-risk model.
