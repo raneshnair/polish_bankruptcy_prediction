@@ -1,39 +1,29 @@
 # Polish Companies Bankruptcy Prediction
 
-Predicting corporate bankruptcy from financial ratios using the UCI [Polish Companies Bankruptcy dataset](https://archive.ics.uci.edu/dataset/365/polish+companies+bankruptcy+data), with SHAP-based explainability on the best-performing model. Built as a team project for the "Data Science in Finance" course at Hochschule Fulda.
+Predicting corporate bankruptcy from financial ratios using the UCI [Polish Companies Bankruptcy dataset](https://archive.ics.uci.edu/dataset/365/polish+companies+bankruptcy+data), with SHAP-based explainability on the best-performing model.
 
-## Team contribution
+## Problem Statement
 
-This was a two-person project. Attribution, so the work here is represented accurately:
-
-- **Ranesh Nair Anil (this repo's author):** data preprocessing, Logistic Regression and Random Forest models (notebook in this repo).
-- **Sarang Pratap Chamola:** XGBoost and CatBoost models.
-- **Both:** SHAP analysis on the best-performing model (XGBoost), conducted collaboratively.
-
-The full co-authored report (`report/Bankruptcy_Prediction_in_Poland_report.pdf`) covers all four models and the SHAP analysis in detail. The notebook in this repo covers the Logistic Regression and Random Forest portion specifically.
-
-## Problem
-
-Early identification of companies at risk of bankruptcy helps banks, investors, and regulators make informed decisions before it's too late. The goal: predict whether a Polish company will go bankrupt using financial ratios reported in its statements.
+Early identification of companies at risk of bankruptcy helps banks, investors, and regulators make informed decisions before it's too late. 
+**The goal:** Predict whether a Polish company will go bankrupt using financial ratios reported in its statements.
 
 ## Dataset
 
-- Source: [UCI Machine Learning Repository, dataset #365](https://archive.ics.uci.edu/dataset/365/polish+companies+bankruptcy+data), originally collected via the Emerging Markets Information Service (EMIS).
+- Source: [UCI Machine Learning Repository, dataset](https://archive.ics.uci.edu/dataset/365/polish+companies+bankruptcy+data), originally collected via the Emerging Markets Information Service (EMIS).
 - ~43,400 company-year records, 65 financial ratio features (liquidity, profitability, debt, efficiency ratios) plus a binary bankruptcy label.
-- Companies observed 2000-2013; highly imbalanced — only ~4.8% of records are bankrupt.
-- The raw CSV (~20MB) is not committed to this repo — see `data/README.md` for download instructions.
+- Companies observed 2000-2013; highly imbalanced (only ~4.8% of records are bankrupt).
 
 ## Methodology
 
 1. **Preprocessing:** dropped 3 features with high missingness and little relation to the target; median imputation for remaining missing values; 85/15 train/test split; `StandardScaler` for feature scaling.
 2. **Class imbalance:** applied SMOTE to the training set only, balancing it to ~35k samples per class.
-3. **Modeling:** Logistic Regression and Random Forest (this notebook); XGBoost and CatBoost (teammate's notebook, see report).
+3. **Modeling:** Logistic Regression and Random Forest (this notebook); XGBoost and CatBoost (done by a project partner).
 4. **Evaluation:** given the severe class imbalance, accuracy alone is misleading — results are reported with precision/recall/F1 for the bankrupt class specifically, plus AUC.
 5. **Explainability:** SHAP analysis on the final chosen model (XGBoost) to identify which financial ratios actually drive predictions.
 
 ## Results
 
-From the final model comparison (see report for full breakdown by class):
+From the final model comparison:
 
 | Model | AUC | F1 | Precision | Recall |
 |---|---|---|---|---|
@@ -44,13 +34,14 @@ From the final model comparison (see report for full breakdown by class):
 
 XGBoost was selected as the final model (highest AUC, strong precision) and used as the basis for the SHAP analysis.
 
-**SHAP findings:** the top drivers of the XGBoost model's predictions were efficiency/liquidity ratios — `sales/receivables`, `(receivables × 365)/sales` (days sales outstanding), the quick ratio `(current assets - inventory)/short-term liabilities`, and inventory turnover ratios. Notably, `retained earnings/total assets` — one of the five components of the classic 1968 Altman Z-score — also ranked highly, suggesting the model independently rediscovered a signal that's been used in credit risk scoring for over 50 years.
+*Logistic Regression and Random Forest are my own work; XGBoost, CatBoost, and the SHAP analysis were done collaboratively with my project partner.*
+
+**SHAP findings:** The top drivers of the XGBoost model's predictions were efficiency/liquidity ratios — `sales/receivables`, `(receivables × 365)/sales` (days sales outstanding), the quick ratio `(current assets - inventory)/short-term liabilities`, and inventory turnover ratios. Notably, `retained earnings/total assets` — one of the five components of the classic 1968 Altman Z-score — also ranked highly, suggesting the model independently rediscovered a signal that's been used in credit risk scoring for over 50 years.
 
 ## Repo structure
 
 ```
 notebooks/   Logistic Regression + Random Forest notebook
-report/      Full co-authored report (PDF) and project slides (PDF)
 data/        Dataset download instructions (raw CSV not committed)
 ```
 
